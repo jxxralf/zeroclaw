@@ -27,6 +27,8 @@ pub mod opencode_session;
 pub mod openrouter;
 pub mod openrouter_catalog;
 pub mod pricing;
+#[allow(dead_code)]
+pub mod provider_error;
 pub mod reliable;
 pub mod router;
 pub mod safeguard_notice;
