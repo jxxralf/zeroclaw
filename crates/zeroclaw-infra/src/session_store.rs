@@ -587,6 +587,10 @@ impl SessionBackend for SessionStore {
     fn session_exists(&self, session_key: &str) -> bool {
         is_regular_jsonl_session_file(&self.session_path(session_key))
     }
+    fn last_message_at(&self, session_key: &str) -> Option<chrono::DateTime<chrono::Utc>> {
+        self.session_mtime(session_key)
+            .map(chrono::DateTime::<chrono::Utc>::from)
+    }
 }
 
 #[cfg(test)]
